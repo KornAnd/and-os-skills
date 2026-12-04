@@ -222,3 +222,6 @@ Public git history is **immutable** (no rewrites, no force-pushes of branches). 
 - **Consumed tag:** keep immutable; cut a new tag (`vX.Y.(Z+1)`) for the corrected state.
 - **Release notes:** always via `--notes-file` (never inline in argv); structure = one-line summary → `## Highlights` (bullets) → `## Verification` (gate table with measured results).
 - **Post-publish observation (design, not a defect):** `verify_release_parity` re-projects `RELEASE_LEDGER.json` inside a foreign checkout (date → today, type re-derived from the local SQLite seed) — a user running the gate will see a dirty `git status` afterward. Candidate for a future cycle: suppress re-projection in standalone mode (no knowledge vault mounted). I-1 zone (`and_os/lib/core/release_ledger.py`) — not modifiable under kernel immutability.
+
+---
+[[Vault|← Vault]]

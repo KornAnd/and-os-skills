@@ -97,20 +97,51 @@ def read_text(path: str) -> str:
         return handle.read()
 
 
+_SELF_REF_COMPILE = re.compile(r"re\.compile\(")
+_PATTERN_ROW_TOKENS = re.compile(r"\\|\[[^\]]+\]|…")
+
+
+def _is_self_reference(line_text: str, rel: str) -> bool:
+    """True when a match sits on a pattern-DEFINITION line, not a leak.
+
+    Precedent: export_kernel.audit_leaks (18.11 hostname-pattern incident) —
+    a pattern's own definition line must never count as a leak. Two
+    documented definition contexts:
+      * any .py line carrying a re.compile(...) definition (the scanner's
+        own pattern literals, e.g. the NDA placeholder negative control);
+      * leak-pattern table rows in the protocol reference doc (markdown
+        rows that document regex tokens — the scanner's self-documentation;
+        rows without regex tokens still get scanned, so real leaks on other
+        table rows are not masked).
+    """
+    if _SELF_REF_COMPILE.search(line_text):
+        return True
+    if (rel.endswith("zero_leak_release_protocol.md")
+            and line_text.lstrip().startswith("|")
+            and _PATTERN_ROW_TOKENS.search(line_text)):
+        return True
+    return False
+
+
 def scan_patterns(root: str) -> Tuple[Dict[str, List[str]], Dict[str, List[str]]]:
     """Layer A: extended leak-pattern scan. Returns (hard, review) dicts."""
     hard = {}
     review = {}
     for path, rel in walk_files(root):
         text = read_text(path)
+        lines = text.split("\n")
         for label, pattern in HARD_PATTERNS.items():
             for match in pattern.finditer(text):
                 line = text.count("\n", 0, match.start()) + 1
+                if _is_self_reference(lines[line - 1], rel):
+                    continue
                 hard.setdefault(label, []).append(
                     f"{rel}:{line} {match.group(0)[:40]!r}")
         for label, pattern in REVIEW_PATTERNS.items():
             for match in pattern.finditer(text):
                 line = text.count("\n", 0, match.start()) + 1
+                if _is_self_reference(lines[line - 1], rel):
+                    continue
                 review.setdefault(label, []).append(
                     f"{rel}:{line} {match.group(0)[:40]!r}")
     return hard, review

@@ -1,0 +1,25 @@
+{
+  "week": "2026-W24",
+  "synthetic": true,
+  "resting_hr": 54,
+  "avg_7d_rhr": 55,
+  "hrv_last_night_avg": 62,
+  "hrv_weekly_avg": 58,
+  "acute_load": 812,
+  "chronic_load": 740,
+  "sleep_days": [
+    {"score": 80, "hours": 7.5, "deep_pct": 18.2, "rem_pct": 23.0, "awake_min": 19, "stress": 21},
+    {"score": 84, "hours": 8.0, "deep_pct": 18.2, "rem_pct": 24.0, "awake_min": 16, "stress": 19},
+    {"score": 78, "hours": 7.8, "deep_pct": 18.2, "rem_pct": 22.0, "awake_min": 22, "stress": 23},
+    {"score": 82, "hours": 7.6, "deep_pct": 18.2, "rem_pct": 23.5, "awake_min": 18, "stress": 20},
+    {"score": 86, "hours": 8.1, "deep_pct": 18.2, "rem_pct": 24.5, "awake_min": 14, "stress": 17},
+    {"score": 77, "hours": 7.7, "deep_pct": 18.2, "rem_pct": 21.5, "awake_min": 24, "stress": 24},
+    {"score": 83, "hours": 7.9, "deep_pct": 18.2, "rem_pct": 23.0, "awake_min": 17, "stress": 20}
+  ],
+  "activities": [
+    {"date": "2026-06-12", "type": "treadmill_running", "avg_cadence": 176.8, "duration_min": 40},
+    {"date": "2026-06-10", "type": "trail_running", "avg_cadence": 175.4, "duration_min": 62},
+    {"date": "2026-06-08", "type": "indoor_cycling", "avg_cadence": null, "duration_min": 90},
+    {"date": "2026-06-06", "type": "strength_training", "avg_cadence": null, "duration_min": 50}
+  ]
+}

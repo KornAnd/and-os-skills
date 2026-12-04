@@ -1,10 +1,10 @@
 ---
 name: system-architect
-description: "Use when bootstrapping new software projects, web services, games, 3D pipelines, or core modules. Enforces Spec-Before-Code, C4/ADR design docs, and runnable skeletons."
-version: "1.2.0"
+description: "Use when bootstrapping new software projects, web services, games, 3D pipelines, or core modules. Enforces Spec-Before-Code, C4/ADR design docs, and runnable skeletons. (deconstructing existing foreign codebases is reverse-engineer-anything)"
+version: "1.3.1"
 lifecycle: ACTIVE
 ttl: STATIC
-reviewed: 2026-11-15
+reviewed: 2026-12-04
 domain: system
 island: 8
 context_tier: STRATEGIC
@@ -17,7 +17,7 @@ probe_cmd: "python3 and_os/bin/architect_engine.py list > /dev/null"
 # 🏛️ System Architect Skill (AnD os System Architecture Engine)
 
 > 💡 **TL;DR:** Master architectural bootstrap engine for AnD os. Strictly enforces **Discovery Interview Gate (Phase -1)** and **Spec-Before-Code Protocol (Phase 0)** before any application code is authored. Selects the appropriate Domain Beacon across the 9 Logical Islands, conducts the 6-question Frontier Grilling interview, generates canonical `DESIGN_DOC.md` (C4 L1-L2, ADRs, Data Contracts, DEV_PROTOCOL invariants), passes it through an **independent Spec Review Gate (fail-closed below 7/10)** (v1.1), scaffolds battle-tested runnable skeletons from `and_os/etc/blueprints/`, and conducts automated smoke verification.
-> 🔗 **Cross-Links:** [[SYSTEM|SYSTEM.md]] | [[and_os/lib/skills/system-architect/references/INTERVIEW_PROTOCOL|INTERVIEW_PROTOCOL.md]] | [[and_os/lib/skills/system-architect/references/ARCHITECTURE_GENESIS_MATRIX|ARCHITECTURE_GENESIS_MATRIX.md]] | [[and_os/lib/skills/system-architect/references/SPEC_REVIEW_GATE|SPEC_REVIEW_GATE.md]] | [[and_os/etc/DEV_PROTOCOL|DEV_PROTOCOL.md]] | [[and_os/lib/skills/task-graph/SKILL|task-graph]] | [[and_os/lib/skills/dev-flow/SKILL|dev-flow]]
+> 🔗 **Cross-Links:** [[SYSTEM|SYSTEM.md]] | [[and_os/lib/skills/system-architect/references/INTERVIEW_PROTOCOL|INTERVIEW_PROTOCOL.md]] | [[and_os/lib/skills/system-architect/references/PROTOTYPE_EXPLORER|PROTOTYPE_EXPLORER.md]] | [[and_os/lib/skills/system-architect/references/ARCHITECTURE_GENESIS_MATRIX|ARCHITECTURE_GENESIS_MATRIX.md]] | [[and_os/lib/skills/system-architect/references/SPEC_REVIEW_GATE|SPEC_REVIEW_GATE.md]] | [[and_os/lib/skills/system-architect/references/MODULE_CONTRACT|MODULE_CONTRACT.md]] | [[and_os/etc/DEV_PROTOCOL|DEV_PROTOCOL.md]] | [[and_os/lib/skills/task-graph/SKILL|task-graph]] | [[and_os/lib/skills/dev-flow/SKILL|dev-flow]]
 
 ---
 
@@ -65,6 +65,8 @@ flowchart TD
     P4 -->|Green Smoke Test| HANDOFF["Proceed to dev-flow & task-graph<br/><i>(Physical implementation with CoW checkpoints)</i>"]
 ```
 
+**Optional Phase 1.5 — Prototype Explorer** ([[and_os/lib/skills/system-architect/references/PROTOTYPE_EXPLORER|PROTOTYPE_EXPLORER.md]]): when the interview cannot settle a state-model/UI-shape question, a single throwaway self-contained HTML (in temp, never in repo) answers it by interaction; only the answer is recorded in `DESIGN_DOC.md`.
+
 ---
 
 ## 📋 Verification Checklist (Genesis Quality Gate)
@@ -75,6 +77,7 @@ flowchart TD
 - [ ] Port verified and collision-free within `:8080–:8099` (if web).
 - [ ] `docs/DESIGN_DOC.md` authored with explicit MADR, Data Contract, and Rule numbers.
 - [ ] **Spec Review Gate passed:** independent reviewer score ≥ 7/10 with per-criterion evidence; verdict appended to `DESIGN_DOC.md` (below 7/10 — scaffolding is prohibited).
+- [ ] **Module contracts for non-trivial modules** (MODULE_CONTRACT.md): non-goals, invariants, acceptance examples with failure cases, change-impact section.
 - [ ] LLM-Native Anchor `AGENTS.md` deployed in project root (< 300 tokens, strict command harness).
 - [ ] 12-Factor config deployed (`.env.example` + fail-fast startup validator).
 - [ ] Clean Architecture layer boundaries respected (Pure Domain separated from I/O Adapters).

@@ -6,7 +6,7 @@ lifecycle: ACTIVE
 ttl: STATIC
 reviewed: 2026-11-15
 domain: ai
-island: 8
+island: 7
 context_tier: WORK
 facade_binding: "cg_core"
 modality: DECLARATIVE_KNOWLEDGE
@@ -16,7 +16,7 @@ probe_cmd: "test -d and_os/lib/skills/temporal-consistency-guard"
 # 🛡️ temporal-consistency-guard — Animation Sequence Deflicker & Continuity Gate
 
 > **Purpose:** Canonical Primary Skill for verifying temporal consistency across AI-rendered frame sequences, calculating optical variance, and enforcing deterministic render contracts (hyperframes-contract standard).  
-> **Master CLI Engine:** `and_os/bin/temporal_consistency_guard.py`
+> **Master CLI Engine:** `and_os/bin/temporal_consistency_guard.py` · **Microkernel facade:** `python3 and_os/bin/sys_cli.py consistency <sequence_dir>`
 > **Contract Schema:** [[and_os/lib/skills/temporal-consistency-guard/references/render_contract.schema.json|render_contract.schema.json]]
 
 ---

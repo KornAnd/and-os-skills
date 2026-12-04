@@ -166,3 +166,6 @@ git checkout -b rework/pr-<n>-<slug> origin/main
 ```
 
 *Invariants:* bare `git push --force` on a PR branch is forbidden (`--force-with-lease` only); every MODERNIZE presents the range-diff proof + commit list as the approval artifact before pushing; every CLOSE leaves an explanatory comment (no silent closes); the decision (MODERNIZE/REWORK/CLOSE) is recorded in the cycle report.
+
+---
+[[Vault|← Vault]]

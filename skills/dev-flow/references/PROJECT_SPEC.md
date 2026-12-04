@@ -60,3 +60,6 @@ Each `/WORK/pulsar/<service>/` directory is a standalone git repository (branch 
 4. `git checkout -- .` — restore tracked files to the last commit
 
 Excluded from git by design: `*.dmg` installers, `research/extracted_asar/`, `.venv/`, `node_modules/`. The `/WORK/pulsar/Nero/` mirror is covered by the Obsidian Vault backup instead.
+
+---
+[[Vault|← Vault]]

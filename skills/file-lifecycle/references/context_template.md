@@ -44,4 +44,4 @@ color: var(--mk-color-<color>)
 ```
 
 ---
-[[CONTEXT|← Наверх]]
+[[and_os/lib/skills/CONTEXT|← Наверх]]

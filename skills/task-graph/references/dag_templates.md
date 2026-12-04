@@ -52,3 +52,6 @@ graph TD
 
 *(Interactive Canvas board generated: `path_to_board.canvas`)*
 ```
+
+---
+[[Vault|← Vault]]

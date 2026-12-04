@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "_comment": "SYNTHETIC EXAMPLE — a fictional 47-year-old endurance athlete 'Athlete X'. Not a real person; values are impossible combinations chosen to differ from any real patient. Replace with your own config; never commit yours.",
+  "patient": {
+    "id": "athlete_x",
+    "label": "Athlete X (SYNTHETIC)"
+  },
+  "ranges_profile": "adult_male",
+  "paths": {
+    "root": "",
+    "diagnostics": "examples/synthetic/diagnostics.md",
+    "weight": "examples/synthetic/weight.md",
+    "telemetry_dir": "examples/synthetic/telemetry",
+    "donations": "examples/synthetic/donations.md",
+    "ranges": "templates/health_normal_ranges.example.json"
+  },
+  "defaults": {
+    "clinical": {
+      "ferritin": 38.0,
+      "hemoglobin": 142.0,
+      "retic_hb": 30.4,
+      "serum_iron": 15.2,
+      "calcitonin": 3.1,
+      "glucose": 4.9,
+      "hba1c": 5.0,
+      "creatinine": 101.0,
+      "egfr": 92.0,
+      "wbc": 5.4,
+      "plt": 231.0,
+      "alt": 24.8,
+      "ast": 26.4,
+      "de_ritis": 1.06,
+      "b12": 402.0,
+      "folate": 14.3,
+      "tsh": 1.72,
+      "free_t4": 12.8,
+      "thyroid_nodule_mm": 8.0,
+      "colon_polyp_histology": "No GI neoplastic history in this demo; erosive gastritis (EGD 2025-11, synthetic) in remission.",
+      "ortho_diagnosis": "Knee osteoarthritis (M17.0), moderate (synthetic)",
+      "ent_finding": "None (synthetic)"
+    },
+    "inbody": {
+      "weight_kg": 84.5,
+      "bmi": 27.1,
+      "body_fat_pct": 21.4,
+      "visceral_fat": 9,
+      "water_pct": 56.2,
+      "bone_mass_kg": 3.42,
+      "skeletal_muscle_kg": 35.8
+    },
+    "donation": {
+      "status": "ACTIVE",
+      "last_donation_date": "2026-05-20",
+      "next_eligible_date": "2026-08-18",
+      "policy": "Standard 90-day donor interval (synthetic)."
+    }
+  },
+  "thresholds": {
+    "cadence_min_spm": 170,
+    "acwr_caution": 1.3,
+    "acwr_danger": 1.5,
+    "hrv_floor_ms": 50,
+    "deep_sleep_floor_pct": 15.0,
+    "water_low_pct": 55.0,
+    "water_high_pct": 65.0,
+    "ferritin_min": 50,
+    "retic_hb_min": 31.6,
+    "visceral_fat_target": 10
+  },
+  "text": {
+    "engine_name": "health-orchestrator",
+    "engine_version_note": "",
+    "status_line": "🟢 Stable (synthetic demo)",
+    "protocol_note": "Zero-Hallucination Protocol: all statuses computed, missing data renders NO DATA",
+    "sources_prefix": "City Clinic (synthetic) · Body-composition scale 2026-06-01 (synthetic) ·",
+    "wearable_label": "PulseWatch Pro",
+    "wearable_label_short": "PulseWatch",
+    "sources_suffix": " · Regional donor center (synthetic)",
+    "forecast_joint": "knee joint",
+    "retic_ref_range": "31.6–36.4",
+    "water_band": "55–65%",
+    "hydration_intake": "2.8–3.0",
+    "row_labels": {
+      "iron": "🩸 Iron ⟷ Aerobic pool",
+      "ortho": "🦶 Joint ⟷ Biomechanics",
+      "autonomic": "⚡ Autonomic ⟷ Sleep & regeneration",
+      "composition": "💧 Composition ⟷ Kidneys",
+      "oncology": "🔬 Oncology ⟷ Endocrinology"
+    },
+    "matrices": {
+      "iron_aerobic": {
+        "title": "Iron Metabolism ⟷ Aerobic Capacity ⟷ Blood Donation",
+        "status_normal": "🟢 Normal",
+        "status_deficit": "🟡 Subclinical deficit (erythrocytic)",
+        "rationale_nodata": "NO DATA — iron lab markers not read.",
+        "rationale_prefix": "Ferritin {ferritin} µg/L ({ferritin_badge}), Retic Hb {retic_hb} pg ({retic_badge}, ref. {retic_ref_range}): ",
+        "rationale_in_range": "stores normal, erythropoiesis unrestricted.",
+        "rationale_limited": "stores normal, but iron delivery to the young red-cell pool is functionally limited at high running volumes.",
+        "gate_default": "All aerobic zones (Z1-Z3) allowed. High-intensity threshold/VO2max work (Z4-Z5) limited to 15% of weekly volume.",
+        "gate_recent_donation": "⛔ 14-day quarantine after donation: Z4-Z5 banned, heart rate strictly <135."
+      },
+      "ortho_biomechanics": {
+        "title": "Orthopedics (M17.0 knee OA) ⟷ Cadence ⟷ ACWR",
+        "condition_label": "Knee osteoarthritis",
+        "joint_label": "knee joint",
+        "insole_note": "Compression sleeves recommended for long runs (synthetic).",
+        "gate_nodata": "NO DATA — no run sessions / loads in the snapshot.",
+        "status_nodata": "NO DATA",
+        "gate_low_cadence": "⚠️ Cadence {cadence} spm below {cadence_min}! Increased ground-contact time and impact load on the {joint}. Increase step rate.",
+        "status_low_cadence": "🟡 Needs correction",
+        "gate_danger": "🔴 ACWR={acwr} (>{acwr_danger}, Danger Zone). Full impact-run ban for 7 days. Swimming and cycling only.",
+        "status_danger": "🔴 Danger zone",
+        "gate_caution": "🟡 ACWR={acwr} (>{acwr_caution}). Peak flare risk for {condition}. Replace 50% of long runs with road cycling.",
+        "status_caution": "🟡 Needs correction",
+        "gate_safe": "🟢 Load on the {joint} within the corridor.",
+        "status_safe": "🟢 Safe",
+        "rationale": "{condition} is sensitive to low cadence. Current cadence {cadence} spm ({cadence_note}), ACWR {acwr}. {insole_note}",
+        "cadence_note_in": "in the corridor ≥{cadence_min}",
+        "cadence_note_below": "below the {cadence_min} threshold"
+      },
+      "autonomic_recovery": {
+        "title": "Autonomic Tone (HRV / RHR) ⟷ Deep Sleep ⟷ Adaptation",
+        "status_nodata": "NO DATA",
+        "gate_nodata": "NO DATA — wearable telemetry absent; the training gate is not applied.",
+        "rationale_nodata": "NO DATA — wearable snapshot unavailable.",
+        "status_overload": "🔴 Sympathetic overload / adaptation breakdown",
+        "gate_overload": "Cut volume by 40%, exclude Z4-Z5, extend sleep to 8.5 h.",
+        "rationale_overload": "HRV {hrv} ms below the adaptation corridor: sympathetic overload.",
+        "status_deep_low": "🟡 Deep-sleep deficit",
+        "gate_deep_low": "Magnesium citrate/glycinate 400 mg 1 h before bed, no screens for 45 min.",
+        "rationale_deep_low": "Deep-sleep share {deep}% below {deep_floor_text}%: somatotropic regeneration slowed.",
+        "status_ok": "🟢 Autonomic balance",
+        "gate_ok": "Interval and volume work allowed within the agreed corridor.",
+        "rationale_ok": "RHR {rhr} bpm, nightly HRV {hrv} ms, deep sleep {deep}, sleep {hours} — autonomic adaptation in the corridor."
+      },
+      "composition_hydration": {
+        "title": "Body Composition ⟷ Hydration ⟷ Renal-Cardiovascular Load",
+        "status_ok": "🟢 In range",
+        "status_low": "🟡 Fluid deficit",
+        "gate_nodata": "NO DATA — body-composition data absent.",
+        "gate_low": "🟡 Body water {water}% (below {water_band}). Creatinine {creatinine} µmol/L ({creatinine_badge}). Hydration: minimum {intake} L/day; on efforts >60 min — an isotonic drink (Na/K).",
+        "gate_ok": "🟢 Hydration in the {water_band} corridor.",
+        "rationale": "Water {water}% ({water_badge}), visceral fat {visceral_fat} (target <{vf_target}), bone mass {bone_mass} kg (Vitamin D3 + strength work for density)."
+      },
+      "oncology_surveillance": {
+        "title": "Oncology Surveillance & Endocrinology (thyroid + GI)",
+        "status": "🟡 Planned surveillance route (synthetic)",
+        "thyroid_prefix": "Nodule {nodule} mm (TI-RADS 3, calcifications). ",
+        "calcitonin_text": "Calcitonin {value} pg/mL {badge} (ref. <{ref_high}; {clearance_note})",
+        "calcitonin_nodata": "Calcitonin: NO DATA",
+        "clearance_note": "medullary thyroid cancer excluded per endocrinology review 2025-11 (synthetic)",
+        "tsh_text": "TSH {value} mIU/L {badge}",
+        "tsh_nodata": "TSH: NO DATA",
+        "rationale": "Surveillance per the ACR TI-RADS 3 protocol: repeat ultrasound in 12 months (synthetic). No GI neoplastic history in this demo.",
+        "gate": "No heavy Valsalva strain (max barbell squats, breath-hold straining). Cardio and cyclical work allowed."
+      }
+    },
+    "forecast_ok": "#### 🔮 2. Dynamic 14-day forecast and training limits\n1. **Run volume and cadence:** Target weekly volume — up to 40–45 km. Cadence strictly ≥ {cadence_min} spm (current: {cadence} spm {cadence_badge}) to unload the {joint}. On discomfort — divert developmental volume to the bike.\n2. **Intensity:** at RHR {rhr} / nightly HRV {hrv} ms ({auto_status}) threshold work (Z4) ≤ 1×/week, ≤ 20 min total.\n3. **Hydration protocol:** at body water {water} — 300–400 ml sugar-free isotonic before efforts >45 min.\n4. **Medical calendar:**\n{calendar}",
+    "forecast_nodata": "#### 🔮 2. Dynamic 14-day forecast and training limits\n- **Wearable telemetry: NO DATA** — autonomic/cadence training limits not recomputed; the last agreed restrictions apply.\n- **Medical calendar (demo):** control ultrasound in 12 months; vitamin D recheck.",
+    "medical_calendar": [
+      {"done": true, "text": "Control gastroscopy (synthetic) — completed, no findings."},
+      {"done": false, "text": "Vitamin D 25-OH recheck (synthetic)."}
+    ]
+  }
+}

@@ -54,7 +54,7 @@ escalate it to retirement-card status.
 ```
 
 Retirement cards are appended to the audit report (and to
-`and_os/lib/skills/system-audit/audits/` for full cycles). A retired test
+`and_os/var/audits/` for full cycles). A retired test
 without a card is a finding of its own (G-class: silent gate removal).
 
 ## Anti-patterns (declared)

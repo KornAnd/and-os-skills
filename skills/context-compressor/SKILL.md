@@ -70,7 +70,7 @@ Target outcome, source document set, and token budget ceiling. If the objective 
 - In handoffs, do not issue speculative instructions ("now do X") — this misdirects fresh agents.
 
 ---
-[[CONTEXT|← To Root Context]]
+[[and_os/lib/skills/CONTEXT|← To Root Context]]
 
 ## Vault Mutation Protocol (Rule #19 Invariant)
 When creating, updating, or patching markdown notes inside the vault:

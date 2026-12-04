@@ -1,0 +1,47 @@
+{
+  "adult_male": {
+    "hemoglobin": {"low": 130.0, "high": 170.0, "unit": "г/л", "system": "blood"},
+    "wbc": {"low": 4.0, "high": 10.0, "unit": "10^9/л", "system": "blood"},
+    "platelets": {"low": 150.0, "high": 400.0, "unit": "10^9/л", "system": "blood"},
+    "esr": {"low": 1.0, "high": 15.0, "unit": "мм/ч", "system": "blood"},
+    "ferritin": {"low": 30.0, "high": 300.0, "unit": "мкг/л", "optimal_low": 70.0, "system": "iron"},
+    "iron_serum": {"low": 10.7, "high": 30.4, "unit": "мкмоль/л", "system": "iron"},
+    "glucose": {"low": 4.1, "high": 5.9, "unit": "ммоль/л", "optimal_high": 5.4, "system": "metabolic"},
+    "creatinine": {"low": 59.0, "high": 104.0, "unit": "мкмоль/л", "system": "renal"},
+    "alt": {"low": 0.0, "high": 41.0, "unit": "Ед/л", "system": "hepatic"},
+    "ast": {"low": 0.0, "high": 40.0, "unit": "Ед/л", "system": "hepatic"},
+    "crp": {"low": 0.0, "high": 5.0, "unit": "мг/л", "optimal_high": 1.0, "system": "inflammation"},
+    "tsh": {"low": 0.4, "high": 4.0, "unit": "мМЕ/л", "optimal_high": 2.5, "system": "endocrine"},
+    "free_t4": {"low": 9.0, "high": 19.0, "unit": "пмоль/л", "system": "endocrine"},
+    "calcitonin": {"low": 0.0, "high": 8.4, "unit": "пг/мл", "system": "endocrine"},
+    "retic_hb": {"low": 31.6, "high": 36.4, "unit": "пг", "system": "iron"},
+    "folate": {"low": 3.1, "high": 19.9, "unit": "нг/мл", "system": "vitamins"},
+    "hba1c": {"low": 4.0, "high": 5.6, "unit": "%", "system": "metabolic"},
+    "total_cholesterol": {"low": 3.0, "high": 5.2, "unit": "ммоль/л", "system": "lipid"},
+    "hdl": {"low": 1.0, "high": 2.2, "unit": "ммоль/л", "system": "lipid"},
+    "ldl": {"low": 1.5, "high": 3.0, "unit": "ммоль/л", "optimal_high": 2.2, "system": "lipid"},
+    "triglycerides": {"low": 0.5, "high": 1.7, "unit": "ммоль/л", "system": "lipid"},
+    "vitamin_d_25oh": {"low": 30.0, "high": 100.0, "unit": "нг/мл", "optimal_low": 40.0, "system": "vitamins"},
+    "vitamin_b12": {"low": 197.0, "high": 771.0, "unit": "пг/мл", "optimal_low": 400.0, "system": "vitamins"}
+  },
+  "child_12yo_male": {
+    "hemoglobin": {"low": 120.0, "high": 160.0, "unit": "г/л", "system": "blood"},
+    "wbc": {"low": 4.5, "high": 10.5, "unit": "10^9/л", "system": "blood"},
+    "platelets": {"low": 150.0, "high": 350.0, "unit": "10^9/л", "system": "blood"},
+    "esr": {"low": 1.0, "high": 12.0, "unit": "мм/ч", "system": "blood"},
+    "crp": {"low": 0.0, "high": 5.0, "unit": "мг/л", "optimal_high": 0.5, "system": "inflammation"},
+    "fecal_calprotectin": {"low": 0.0, "high": 50.0, "unit": "мкг/г", "remission_high": 100.0, "system": "gastro_ibd"},
+    "ferritin": {"low": 15.0, "high": 120.0, "unit": "мкг/л", "system": "iron"},
+    "total_protein": {"low": 60.0, "high": 80.0, "unit": "г/л", "system": "nutrition"},
+    "albumin": {"low": 38.0, "high": 54.0, "unit": "г/л", "system": "nutrition"}
+  },
+  "geriatric_cardiac": {
+    "hemoglobin": {"low": 120.0, "high": 160.0, "unit": "г/л", "system": "blood"},
+    "inr_warfarin": {"low": 2.0, "high": 3.0, "unit": "INR", "system": "anticoagulation"},
+    "creatinine": {"low": 62.0, "high": 115.0, "unit": "мкмоль/л", "system": "renal"},
+    "potassium": {"low": 3.5, "high": 5.1, "unit": "ммоль/л", "system": "electrolytes"},
+    "sodium": {"low": 136.0, "high": 145.0, "unit": "ммоль/л", "system": "electrolytes"},
+    "crp": {"low": 0.0, "high": 5.0, "unit": "мг/л", "system": "inflammation"},
+    "tsh": {"low": 0.4, "high": 4.5, "unit": "мМЕ/л", "system": "endocrine"}
+  }
+}

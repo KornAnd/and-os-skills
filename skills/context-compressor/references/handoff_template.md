@@ -62,4 +62,4 @@
 ---
 
 *Создано: 12.09.2026 | Скилл: context-compressor v1.1.0 | Правило №9*
-[[CONTEXT|← Наверх]]
+[[and_os/lib/skills/CONTEXT|← Наверх]]

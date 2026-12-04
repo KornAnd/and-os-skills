@@ -58,50 +58,26 @@ python3 scripts/health_engine.py --config ... --json
 python3 scripts/health_engine.py --config ... --write
 ```
 
-**The 5 matrix archetypes** (thresholds are config-provided; the example
-uses published literature values, not clinical prescriptions):
+**The 5 matrix archetypes** (thresholds are config-provided; the example uses published literature values, not clinical prescriptions):
 
-1. **Iron Metabolism ⟷ Aerobic Capacity ⟷ Blood Donation** — ferritin vs
-   reticulocyte Hb; subclinical erythrocytic deficit at high volumes;
-   14-day anaerobic quarantine after donation.
-2. **Orthopedics ⟷ Cadence ⟷ ACWR** — joint-impact protection: step-rate
-   floor and acute-to-chronic workload bands (0.8–1.3 literature
-   corridor).
-3. **Autonomic Tone (HRV/RHR) ⟷ Deep Sleep ⟷ Adaptation** — parasympathetic
-   corridor: clears or gates threshold work.
-4. **Body Composition ⟷ Hydration ⟷ Renal-Cardiovascular Load** — body
-   water band vs creatinine; hemoconcentration risk.
-5. **Oncology Surveillance ⟷ Endocrinology** — calcitonin/TSH badges vs
-   the reference-range SSoT; Valsalva strain restrictions under
-   surveillance.
+1. **Iron Metabolism ⟷ Aerobic Capacity ⟷ Blood Donation** — ferritin vs reticulocyte Hb; 14-day anaerobic quarantine after donation.
+2. **Orthopedics ⟷ Cadence ⟷ ACWR** — step-rate floor + acute-to-chronic workload bands (0.8–1.3 literature corridor).
+3. **Autonomic Tone (HRV/RHR) ⟷ Deep Sleep ⟷ Adaptation** — parasympathetic corridor clears or gates threshold work.
+4. **Body Composition ⟷ Hydration ⟷ Renal-Cardiovascular Load** — body-water band vs creatinine; hemoconcentration risk.
+5. **Oncology Surveillance ⟷ Endocrinology** — calcitonin/TSH badges vs the reference-range SSoT; Valsalva restrictions under surveillance.
 
-**Zero-Hype invariants:** a missing value renders `NO DATA` (never a
-fallback constant); every badge is computed from the reference-range
-file + config thresholds; the laboratory's printed reference range
-always takes precedence.
+**Zero-Hype invariants:** a missing value renders `NO DATA` (never a fallback constant); every badge is computed from the reference-range file + config thresholds; the laboratory's printed reference range always takes precedence.
 
 ## M1–M3: Clinical Diagnostics Pipeline (declarative)
 
 1. **Resolve the data directory** (your notes, exports, PDFs).
-2. **Reference Range Audit:** `references/normal_ranges.md` — published
-   reference values; **the testing laboratory's printed range is always
-   primary** (range precedence).
-3. **Empirical Fact Extraction & Epistemic Tagging** — 6-field format:
-   `[TYPE] Marker = Value (Lab Reference Range) [EvidenceGrade] | YYYY-MM-DD | Δ vs Previous | Source`
-   with tags `FACT` (measured) · `INT` (physician interpretation — name
-   + date) · `HYP` (hypothesis — ALWAYS an explicit C1–C5 grade, never
-   a definitive finding).
-4. **Derived Biomarkers (DER):** eGFR (CKD-EPI 2021), de Ritis ratio,
-   anemia differential (MCV/MCH/RDW/ferritin), cardiovascular reserve.
-5. **Physician Recommendation Verification:** ✅ Active & Grounded ·
-   🟡 Requires Fresh Telemetry (>3 months) · 🔴 Contradicts Facts ·
-   ⚪ Unverifiable.
-6. **Objective Risk Scoring:** `Risk = Severity (1–3) × Evidence
-   (1.0 FACT / 0.6 INT / 0.3 HYP) × Urgency (1–3)` — ≥3.6 🔴 · 1.8–3.59
-   🟡 · <1.8 🟢. Sort strictly by descending Risk Score.
+2. **Reference Range Audit** — `references/normal_ranges.md` (published values); **the laboratory's printed range is always primary** (range precedence).
+3. **Fact Extraction & Epistemic Tagging** — 6-field format `[TYPE] Marker = Value (Lab Range) [Grade] | YYYY-MM-DD | Δ vs Previous | Source` with tags `FACT` (measured) · `INT` (physician interpretation — name + date) · `HYP` (hypothesis — ALWAYS an explicit C1–C5 grade, never a finding).
+4. **Derived Biomarkers (DER):** eGFR (CKD-EPI 2021), de Ritis ratio, anemia differential (MCV/MCH/RDW/ferritin), cardiovascular reserve.
+5. **Physician Recommendation Verification:** ✅ Active & Grounded · 🟡 Requires Fresh Telemetry (>3 months) · 🔴 Contradicts Facts · ⚪ Unverifiable.
+6. **Objective Risk Scoring:** `Risk = Severity (1–3) × Evidence (1.0 FACT / 0.6 INT / 0.3 HYP) × Urgency (1–3)` — ≥3.6 🔴 · 1.8–3.59 🟡 · <1.8 🟢; sort strictly by descending Risk Score.
 
-**Output structure:** `references/diagnostics_reference.md` §1 (the
-`<patient>_diagnostics.md` template); evidence scale C1–C5 in §2.
+**Output structure:** `references/diagnostics_reference.md` §1 (template); C1–C5 scale §2.
 
 ## Verification
 

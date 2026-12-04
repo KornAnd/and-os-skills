@@ -281,5 +281,5 @@ python3 and_os/bin/sys_cli.py find "<ключевые слова>"
 - 🧩 **Автономные навыки AnD os Skills:** [github.com/KornAnd/and-os-skills](https://github.com/KornAnd/and-os-skills) (Каталог навыков для Claude Code, Cursor, OpenCode и Gemini)
 
 ---
-**System Architect: Andrey Korenkov**  
+**System Architect**  
 *AnD os Project | 2026*
